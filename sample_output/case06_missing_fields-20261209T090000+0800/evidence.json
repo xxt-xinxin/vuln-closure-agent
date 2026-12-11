@@ -1,0 +1,108 @@
+{
+  "run_id": "case06_missing_fields-20261209T090000+0800",
+  "fetch_evidence": {
+    "source_kind": "local_fixture",
+    "fixture": "case06_missing_fields.json",
+    "record_count": 4,
+    "simulated": true
+  },
+  "input_sha256": "6fd01d5b4c969f724acc54b0c6e44bb393ffec71d9e0bfdaeed397af4b70d6da",
+  "rules_sha256": "0a3f4713994e1119f060ee1125bb1400eb9b7e39dfe18555aed903a5d1995542",
+  "item_evidence": [
+    {
+      "key": "demo-asset-x-01 / <vulnerability:missing:0> / tcp/22",
+      "closure_status": "数据待补",
+      "rule_refs": [
+        "K-01",
+        "K-03"
+      ],
+      "evidence": {
+        "data_quality": [
+          {
+            "record": "DEMO-F-0051",
+            "missing_critical": [
+              "vulnerability"
+            ],
+            "invalid_fields": []
+          }
+        ]
+      }
+    },
+    {
+      "key": "demo-asset-x-02 / DEMO-CVE-0008 / tcp/22",
+      "closure_status": "数据待补",
+      "rule_refs": [
+        "K-01",
+        "K-03"
+      ],
+      "evidence": {
+        "data_quality": [
+          {
+            "record": "DEMO-F-0052",
+            "missing_critical": [
+              "first_seen"
+            ],
+            "invalid_fields": []
+          }
+        ]
+      }
+    },
+    {
+      "key": "demo-asset-x-03 / DEMO-CVE-0009 / tcp/22",
+      "closure_status": "数据待补",
+      "rule_refs": [
+        "K-01",
+        "K-03"
+      ],
+      "evidence": {
+        "data_quality": [
+          {
+            "record": "DEMO-F-0053",
+            "missing_critical": [
+              "status"
+            ],
+            "invalid_fields": [
+              "status=已挂起-待定"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "demo-asset-x-04 / DEMO-CVE-0010 / tcp/22",
+      "closure_status": "跟踪中",
+      "rule_refs": [
+        "O-01",
+        "O-02"
+      ],
+      "evidence": {
+        "missing_important": {
+          "DEMO-F-0054": [
+            "last_seen"
+          ]
+        },
+        "age_basis": {
+          "due_basis": "source_due_at",
+          "due_at": "2027-03-01T09:00:00+08:00",
+          "first_seen": "2026-12-01T09:00:00+08:00",
+          "ignored_fields": {
+            "last_seen": null,
+            "updated_at": "2026-12-08T09:00:00+08:00"
+          },
+          "now": "2026-12-09T09:00:00+08:00"
+        },
+        "escalation_context": {
+          "overdue_days": 0,
+          "stalled": false,
+          "retest_overdue": false,
+          "regression": false,
+          "reopen_count": 0
+        }
+      }
+    }
+  ],
+  "octobus_server_audit": {
+    "available": false,
+    "note": "OctoBus 服务端审计（数据目录下 access.log，NDJSON）只能由 OctoBus 服务端产生；本程序不生成、不模拟该审计记录。本地 fixture 运行不能证明 Agent 经 OctoBus 实际调用。"
+  }
+}

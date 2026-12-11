@@ -1,0 +1,16 @@
+{
+  "case": "无权限（本地模拟）",
+  "input": "fixture 设置 simulated_source_error=unauthorized，records 为空",
+  "expected_status": "运行状态=失败-无权限；退出码 4；跟踪项=未知；不产出任何闭环结论",
+  "expected_evidence": ["run.source_error.kind=unauthorized，与用例 07 的 unreachable 区分", "evidence.json 中 octobus_server_audit.available=false"],
+  "possible_misjudgment": ["把无权限当成服务不可达去重启服务 => 无效操作", "把无权限的空结果当成没有漏洞"],
+  "expected_output_files": ["report.json", "report.md", "alerts.json", "run_record.json", "evidence.json"],
+  "expect": {
+    "run_status": "失败-无权限",
+    "exit_code": 4,
+    "summary": {"tracked_items": null},
+    "items": [],
+    "alerts": [],
+    "source_error": {"kind": "unauthorized"}
+  }
+}

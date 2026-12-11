@@ -1,0 +1,63 @@
+{
+  "note": "固定当前时间为 2026-12-09T09:00:00+08:00，保证可复现。所有记录均为虚构演示数据；字段结构为本地演示假设，未与 ECS 上 demo-findings 服务的 5 条记录核对。",
+  "cases": [
+    {
+      "case_id": "case01_normal",
+      "name": "正常发现",
+      "fixture": "case01_normal.json",
+      "now": "2026-12-09T09:00:00+08:00",
+      "expected": "expected/case01_normal.expected.json"
+    },
+    {
+      "case_id": "case02_duplicate",
+      "name": "重复记录",
+      "fixture": "case02_duplicate.json",
+      "now": "2026-12-09T09:00:00+08:00",
+      "expected": "expected/case02_duplicate.expected.json"
+    },
+    {
+      "case_id": "case03_overdue",
+      "name": "逾期未修",
+      "fixture": "case03_overdue.json",
+      "now": "2026-12-09T09:00:00+08:00",
+      "expected": "expected/case03_overdue.expected.json"
+    },
+    {
+      "case_id": "case04_retest_still_present",
+      "name": "复测仍存在",
+      "fixture": "case04_retest_still_present.json",
+      "now": "2026-12-09T09:00:00+08:00",
+      "expected": "expected/case04_retest_still_present.expected.json"
+    },
+    {
+      "case_id": "case05_retest_passed",
+      "name": "复测通过",
+      "fixture": "case05_retest_passed.json",
+      "now": "2026-12-09T09:00:00+08:00",
+      "expected": "expected/case05_retest_passed.expected.json"
+    },
+    {
+      "case_id": "case06_missing_fields",
+      "name": "关键字段缺失",
+      "fixture": "case06_missing_fields.json",
+      "now": "2026-12-09T09:00:00+08:00",
+      "expected": "expected/case06_missing_fields.expected.json"
+    },
+    {
+      "case_id": "case07_octobus_unreachable",
+      "name": "OctoBus 不可达",
+      "fixture": "case07_octobus_unreachable.json",
+      "now": "2026-12-09T09:00:00+08:00",
+      "expected": "expected/case07_octobus_unreachable.expected.json",
+      "state_dir": "_state_case07_octobus_unreachable"
+    },
+    {
+      "case_id": "case08_unauthorized",
+      "name": "无权限",
+      "fixture": "case08_unauthorized.json",
+      "now": "2026-12-09T09:00:00+08:00",
+      "expected": "expected/case08_unauthorized.expected.json",
+      "state_dir": "_state_case08_unauthorized"
+    }
+  ]
+}

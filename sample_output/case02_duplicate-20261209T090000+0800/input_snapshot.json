@@ -1,0 +1,38 @@
+[
+  {
+    "finding_id": "DEMO-F-0011",
+    "location": "tcp/3306",
+    "status": "open",
+    "first_seen": "2026-12-01T09:00:00+08:00",
+    "last_seen": "2026-12-06T02:00:00+08:00",
+    "updated_at": "2026-12-06T02:00:00+08:00",
+    "last_progress_at": "2026-12-06T02:00:00+08:00",
+    "asset": "demo-asset-db-01",
+    "vulnerability": "DEMO-CVE-0002",
+    "due_at": "2026-12-31T09:00:00+08:00"
+  },
+  {
+    "finding_id": "DEMO-F-0012",
+    "location": "tcp/3306",
+    "status": "fixing",
+    "first_seen": "2026-12-01T09:00:00+08:00",
+    "last_seen": "2026-12-08T02:00:00+08:00",
+    "updated_at": "2026-12-08T09:00:00+08:00",
+    "last_progress_at": "2026-12-08T09:00:00+08:00",
+    "asset": "demo-asset-db-01",
+    "vulnerability": "DEMO-CVE-0002",
+    "due_at": "2026-12-31T09:00:00+08:00"
+  },
+  {
+    "finding_id": "DEMO-F-0013",
+    "location": "tcp/3307",
+    "status": "open",
+    "first_seen": "2026-12-03T09:00:00+08:00",
+    "last_seen": "2026-12-08T02:00:00+08:00",
+    "updated_at": "2026-12-08T02:00:00+08:00",
+    "last_progress_at": "2026-12-08T02:00:00+08:00",
+    "asset": "demo-asset-db-01",
+    "vulnerability": "DEMO-CVE-0002",
+    "due_at": "2027-01-02T09:00:00+08:00"
+  }
+]

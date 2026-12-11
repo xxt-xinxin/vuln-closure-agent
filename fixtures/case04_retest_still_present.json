@@ -1,0 +1,23 @@
+{
+  "case_id": "case04_retest_still_present",
+  "description": "复测仍存在：修复方声称已修复（FIX_PENDING_RETEST），复测结果 present（仍存在）",
+  "simulated_source_error": null,
+  "records": [
+    {
+      "finding_id": "DEMO-F-0031",
+      "location": "/api/v1/demo",
+      "status": "FIX_PENDING_RETEST",
+      "first_seen": "2026-12-01T09:00:00+08:00",
+      "last_seen": "2026-12-08T02:00:00+08:00",
+      "updated_at": "2026-12-08T15:00:00+08:00",
+      "claimed_fixed_at": "2026-12-07T18:00:00+08:00",
+      "asset": "demo-asset-app-02",
+      "vulnerability": "DEMO-CVE-0004",
+      "retest_result": "present",
+      "retest_at": "2026-12-08T15:00:00+08:00",
+      "evidence_ref": "demo-retest-report-0031",
+      "due_at": "2026-12-08T09:00:00+08:00"
+    }
+  ],
+  "assumption": "虚构演示数据；字段名按 demo-findings proto（finding_id, asset, vulnerability, component, location, status, due_at, first_seen, last_seen, retest_result, retest_at, evidence_ref）"
+}

@@ -1,0 +1,117 @@
+{
+  "run": {
+    "run_id": "case04_retest_still_present-20261209T090000+0800",
+    "case_id": "case04_retest_still_present",
+    "trigger": "fixture-batch",
+    "now": "2026-12-09T09:00:00+08:00",
+    "source_kind": "local_fixture",
+    "rules_file": "rules.yaml",
+    "rules_version": "0.1.0",
+    "rules_sha256": "0a3f4713994e1119f060ee1125bb1400eb9b7e39dfe18555aed903a5d1995542",
+    "agent_version": "0.1.0",
+    "python": "3.13.5",
+    "run_status": "成功"
+  },
+  "summary": {
+    "tracked_items": 1,
+    "by_closure_status": {
+      "重新打开": 1
+    },
+    "overdue_items": 1,
+    "stalled_items": 1,
+    "by_escalation_level": {
+      "L1": 1
+    }
+  },
+  "items": [
+    {
+      "key": "demo-asset-app-02 / DEMO-CVE-0004 / /api/v1/demo",
+      "finding_ids": [
+        "DEMO-F-0031"
+      ],
+      "asset": "demo-asset-app-02",
+      "vulnerability": "DEMO-CVE-0004",
+      "component": null,
+      "location": "/api/v1/demo",
+      "source_status": "fixed_pending_retest",
+      "closure_status": "重新打开",
+      "assumption": null,
+      "overdue": true,
+      "overdue_days": 1,
+      "due_at": "2026-12-08T09:00:00+08:00",
+      "stalled": true,
+      "retest_verdict": "复测仍存在",
+      "escalation_level": "L1",
+      "escalation_rules": [
+        "E-L1-OVERDUE-ANY",
+        "E-L1-STALLED"
+      ],
+      "flags": [
+        "REOPENED_AFTER_CLAIMED_FIX"
+      ],
+      "rule_refs": [
+        "R-01",
+        "S-02",
+        "O-03",
+        "O-01",
+        "O-02",
+        "T-01",
+        "E-01"
+      ],
+      "evidence": {
+        "retest": {
+          "latest_retest_at": "2026-12-08T15:00:00+08:00",
+          "latest_retest_result": "present",
+          "latest_retest_method": null,
+          "evidence_ref": "demo-retest-report-0031",
+          "retest_count": 1,
+          "proto_retest_result": "present"
+        },
+        "age_basis": {
+          "due_basis": "source_due_at",
+          "due_at": "2026-12-08T09:00:00+08:00",
+          "first_seen": "2026-12-01T09:00:00+08:00",
+          "ignored_fields": {
+            "last_seen": "2026-12-08T02:00:00+08:00",
+            "updated_at": "2026-12-08T15:00:00+08:00"
+          },
+          "now": "2026-12-09T09:00:00+08:00"
+        },
+        "stall": {
+          "last_progress_at": "2026-12-01T09:00:00+08:00",
+          "idle_days": 8,
+          "stall_days": 7
+        },
+        "escalation_context": {
+          "overdue_days": 1,
+          "stalled": true,
+          "retest_overdue": false,
+          "regression": false,
+          "reopen_count": 0
+        }
+      },
+      "merged_from": []
+    }
+  ],
+  "alerts": [
+    {
+      "level": "L1",
+      "level_meaning": "提醒责任人",
+      "item_key": "demo-asset-app-02 / DEMO-CVE-0004 / /api/v1/demo",
+      "finding_ids": [
+        "DEMO-F-0031"
+      ],
+      "closure_status": "重新打开",
+      "reasons": [
+        "逾期 1 天",
+        "停滞",
+        "声称修复但复测仍发现（重新打开）"
+      ],
+      "escalation_rules": [
+        "E-L1-OVERDUE-ANY",
+        "E-L1-STALLED"
+      ]
+    }
+  ],
+  "explanation": null
+}

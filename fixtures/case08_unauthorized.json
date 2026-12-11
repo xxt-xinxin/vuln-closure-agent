@@ -1,0 +1,6 @@
+{
+  "case_id": "case08_unauthorized",
+  "description": "无权限（本地模拟）：调用方未被授权访问该能力集。与不可达分开处理",
+  "simulated_source_error": "unauthorized",
+  "records": []
+}

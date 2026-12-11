@@ -1,0 +1,31 @@
+{
+  "run": {
+    "run_id": "case07_octobus_unreachable-20261209T090000+0800",
+    "case_id": "case07_octobus_unreachable",
+    "trigger": "fixture-batch",
+    "now": "2026-12-09T09:00:00+08:00",
+    "source_kind": "local_fixture",
+    "rules_file": "rules.yaml",
+    "rules_version": "0.1.0",
+    "rules_sha256": "0a3f4713994e1119f060ee1125bb1400eb9b7e39dfe18555aed903a5d1995542",
+    "agent_version": "0.1.0",
+    "python": "3.13.5",
+    "run_status": "失败-数据源不可达",
+    "source_error": {
+      "kind": "unreachable",
+      "label": "数据源不可达",
+      "message": "本地模拟：数据源不可达",
+      "detail": {
+        "simulated": true
+      },
+      "handling": "本次不产出闭环结论；没有可复用的上一次成功结论（规则 F-01：数据源失败不等于没有问题）"
+    }
+  },
+  "summary": {
+    "tracked_items": null,
+    "note": "数据源失败，本次无法统计；不得解读为 0 个漏洞"
+  },
+  "items": [],
+  "alerts": [],
+  "explanation": null
+}

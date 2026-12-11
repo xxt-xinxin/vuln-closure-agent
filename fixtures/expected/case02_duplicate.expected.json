@@ -1,0 +1,18 @@
+{
+  "case": "重复记录",
+  "input": "3 条记录：DEMO-F-0011 与 DEMO-F-0012 为同一资产+漏洞+位置（tcp/3306），状态冲突 open/fixing，0012 更新更晚；DEMO-F-0013 同资产同漏洞但位置 tcp/3307",
+  "expected_status": "运行成功；去重后跟踪项 2；3306 组以 DEMO-F-0012（fixing）为主记录，标记 DUPLICATE_CONFLICT；3307 不合并",
+  "expected_evidence": ["dedup.merged_count=1", "dedup.conflicts 记录 status 冲突", "rule_refs 含 D-01"],
+  "possible_misjudgment": ["只用 (asset_id, vuln_key) 去重会把 3307 合并进 3306 => 漏报一个位置", "冲突时若取“更早”或“更乐观”的状态（如取 closed），会误判已修复"],
+  "expected_output_files": ["report.json", "report.md", "alerts.json", "run_record.json", "evidence.json"],
+  "expect": {
+    "run_status": "成功",
+    "exit_code": 0,
+    "summary": {"tracked_items": 2},
+    "items": [
+      {"finding_ids": ["DEMO-F-0012", "DEMO-F-0011"], "source_status": "fixing", "closure_status": "跟踪中",
+       "flags": ["DUPLICATE_CONFLICT"], "evidence": {"dedup": {"merged_count": 1}}},
+      {"finding_ids": ["DEMO-F-0013"], "location": "tcp/3307", "closure_status": "跟踪中", "flags": []}
+    ]
+  }
+}

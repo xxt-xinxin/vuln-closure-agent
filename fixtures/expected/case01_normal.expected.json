@@ -1,0 +1,51 @@
+{
+  "case": "正常发现",
+  "input": "1 条记录（demo-findings 字段）：demo-asset-web-01 / DEMO-CVE-0001 / tcp/443，状态 IN_PROGRESS，first_seen 2026-12-05，due_at 2026-12-12",
+  "expected_status": "运行成功；跟踪项 1；闭环状态=跟踪中；不逾期（截止时间取数据源 due_at=2026-12-12）；升级 L0",
+  "expected_evidence": [
+    "age_basis.due_basis=source_due_at",
+    "age_basis.due_at=2026-12-12T09:00:00+08:00",
+    "rule_refs 含 O-01",
+    "输出 report.json/report.md/alerts.json/run_record.json/evidence.json"
+  ],
+  "possible_misjudgment": [
+    "若用 last_seen（12-09 重扫）起算，仍不逾期，本例看不出差异；差异在用例 03 体现",
+    "若把“修复中”误当作“已修复”，会提前停止跟踪"
+  ],
+  "expected_output_files": [
+    "report.json",
+    "report.md",
+    "alerts.json",
+    "run_record.json",
+    "evidence.json",
+    "input_snapshot.json"
+  ],
+  "expect": {
+    "run_status": "成功",
+    "exit_code": 0,
+    "summary": {
+      "tracked_items": 1,
+      "overdue_items": 0,
+      "by_closure_status": {
+        "跟踪中": 1
+      }
+    },
+    "items": [
+      {
+        "finding_ids": [
+          "DEMO-F-0001"
+        ],
+        "closure_status": "跟踪中",
+        "overdue": false,
+        "escalation_level": "L0",
+        "evidence": {
+          "age_basis": {
+            "due_at": "2026-12-12T09:00:00+08:00",
+            "due_basis": "source_due_at"
+          }
+        }
+      }
+    ],
+    "alerts": []
+  }
+}

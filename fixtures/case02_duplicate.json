@@ -1,0 +1,44 @@
+{
+  "case_id": "case02_duplicate",
+  "description": "重复记录：同一资产+漏洞+位置被两个扫描来源各报一次，状态冲突（open vs fixing）；另有同资产同漏洞但不同端口的记录，不应合并",
+  "simulated_source_error": null,
+  "records": [
+    {
+      "finding_id": "DEMO-F-0011",
+      "location": "tcp/3306",
+      "status": "open",
+      "first_seen": "2026-12-01T09:00:00+08:00",
+      "last_seen": "2026-12-06T02:00:00+08:00",
+      "updated_at": "2026-12-06T02:00:00+08:00",
+      "last_progress_at": "2026-12-06T02:00:00+08:00",
+      "asset": "demo-asset-db-01",
+      "vulnerability": "DEMO-CVE-0002",
+      "due_at": "2026-12-31T09:00:00+08:00"
+    },
+    {
+      "finding_id": "DEMO-F-0012",
+      "location": "tcp/3306",
+      "status": "fixing",
+      "first_seen": "2026-12-01T09:00:00+08:00",
+      "last_seen": "2026-12-08T02:00:00+08:00",
+      "updated_at": "2026-12-08T09:00:00+08:00",
+      "last_progress_at": "2026-12-08T09:00:00+08:00",
+      "asset": "demo-asset-db-01",
+      "vulnerability": "DEMO-CVE-0002",
+      "due_at": "2026-12-31T09:00:00+08:00"
+    },
+    {
+      "finding_id": "DEMO-F-0013",
+      "location": "tcp/3307",
+      "status": "open",
+      "first_seen": "2026-12-03T09:00:00+08:00",
+      "last_seen": "2026-12-08T02:00:00+08:00",
+      "updated_at": "2026-12-08T02:00:00+08:00",
+      "last_progress_at": "2026-12-08T02:00:00+08:00",
+      "asset": "demo-asset-db-01",
+      "vulnerability": "DEMO-CVE-0002",
+      "due_at": "2027-01-02T09:00:00+08:00"
+    }
+  ],
+  "assumption": "虚构演示数据；字段名按 demo-findings proto（finding_id, asset, vulnerability, component, location, status, due_at, first_seen, last_seen, retest_result, retest_at, evidence_ref）"
+}

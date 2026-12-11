@@ -1,0 +1,88 @@
+{
+  "case": "关键字段缺失",
+  "input": "4 条记录：DEMO-F-0051 缺 vulnerability；DEMO-F-0052 缺 first_seen；DEMO-F-0053 状态值无法识别；DEMO-F-0054 完整",
+  "expected_status": "运行成功；前 3 条闭环状态=数据待补（人工复核），不计算逾期；0054 正常跟踪中",
+  "expected_evidence": [
+    "evidence.data_quality 列出 missing_critical / invalid_fields",
+    "rule_refs 含 K-01、K-03",
+    "标记 DATA_INCOMPLETE"
+  ],
+  "possible_misjudgment": [
+    "缺 vulnerability 时无法确定去重键 => 若强行合并会串项",
+    "缺 first_seen 时用 updated_at 代替 => 年龄被低估",
+    "猜测无法识别的状态 => 状态流转错误"
+  ],
+  "expected_output_files": [
+    "report.json",
+    "report.md",
+    "alerts.json",
+    "run_record.json",
+    "evidence.json"
+  ],
+  "expect": {
+    "run_status": "成功",
+    "exit_code": 0,
+    "summary": {
+      "tracked_items": 4,
+      "by_closure_status": {
+        "数据待补": 3,
+        "跟踪中": 1
+      }
+    },
+    "items": [
+      {
+        "finding_ids": [
+          "DEMO-F-0051"
+        ],
+        "closure_status": "数据待补",
+        "overdue": false,
+        "evidence": {
+          "data_quality": [
+            {
+              "missing_critical": [
+                "vulnerability"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "finding_ids": [
+          "DEMO-F-0052"
+        ],
+        "closure_status": "数据待补",
+        "evidence": {
+          "data_quality": [
+            {
+              "missing_critical": [
+                "first_seen"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "finding_ids": [
+          "DEMO-F-0053"
+        ],
+        "closure_status": "数据待补",
+        "evidence": {
+          "data_quality": [
+            {
+              "invalid_fields": [
+                "status=已挂起-待定"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "finding_ids": [
+          "DEMO-F-0054"
+        ],
+        "closure_status": "跟踪中",
+        "escalation_level": "L0"
+      }
+    ]
+  }
+}

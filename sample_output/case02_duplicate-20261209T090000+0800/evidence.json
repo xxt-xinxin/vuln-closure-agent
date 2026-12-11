@@ -1,0 +1,87 @@
+{
+  "run_id": "case02_duplicate-20261209T090000+0800",
+  "fetch_evidence": {
+    "source_kind": "local_fixture",
+    "fixture": "case02_duplicate.json",
+    "record_count": 3,
+    "simulated": true
+  },
+  "input_sha256": "10b4952ec968bee7e96b52671ccba164734127f98fe1e45b23c344f61f656a65",
+  "rules_sha256": "0a3f4713994e1119f060ee1125bb1400eb9b7e39dfe18555aed903a5d1995542",
+  "item_evidence": [
+    {
+      "key": "demo-asset-db-01 / DEMO-CVE-0002 / tcp/3306",
+      "closure_status": "跟踪中",
+      "rule_refs": [
+        "D-01",
+        "O-01",
+        "O-02"
+      ],
+      "evidence": {
+        "dedup": {
+          "merged_count": 1,
+          "primary": "DEMO-F-0012",
+          "conflicts": [
+            {
+              "primary": "DEMO-F-0012",
+              "duplicate": "DEMO-F-0011",
+              "fields": [
+                "status"
+              ],
+              "primary_time": "2026-12-08T09:00:00+08:00",
+              "duplicate_time": "2026-12-06T02:00:00+08:00"
+            }
+          ]
+        },
+        "age_basis": {
+          "due_basis": "source_due_at",
+          "due_at": "2026-12-31T09:00:00+08:00",
+          "first_seen": "2026-12-01T09:00:00+08:00",
+          "ignored_fields": {
+            "last_seen": "2026-12-08T02:00:00+08:00",
+            "updated_at": "2026-12-08T09:00:00+08:00"
+          },
+          "now": "2026-12-09T09:00:00+08:00"
+        },
+        "escalation_context": {
+          "overdue_days": 0,
+          "stalled": false,
+          "retest_overdue": false,
+          "regression": false,
+          "reopen_count": 0
+        }
+      }
+    },
+    {
+      "key": "demo-asset-db-01 / DEMO-CVE-0002 / tcp/3307",
+      "closure_status": "跟踪中",
+      "rule_refs": [
+        "O-01",
+        "O-02"
+      ],
+      "evidence": {
+        "age_basis": {
+          "due_basis": "source_due_at",
+          "due_at": "2027-01-02T09:00:00+08:00",
+          "first_seen": "2026-12-03T09:00:00+08:00",
+          "ignored_fields": {
+            "last_seen": "2026-12-08T02:00:00+08:00",
+            "updated_at": "2026-12-08T02:00:00+08:00"
+          },
+          "now": "2026-12-09T09:00:00+08:00"
+        },
+        "escalation_context": {
+          "overdue_days": 0,
+          "stalled": false,
+          "retest_overdue": false,
+          "regression": false,
+          "reopen_count": 0
+        }
+      }
+    }
+  ],
+  "octobus_server_audit": {
+    "available": false,
+    "note": "OctoBus 服务端审计（数据目录下 access.log，NDJSON）只能由 OctoBus 服务端产生；本程序不生成、不模拟该审计记录。本地 fixture 运行不能证明 Agent 经 OctoBus 实际调用。"
+  }
+}

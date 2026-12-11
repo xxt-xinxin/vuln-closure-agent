@@ -1,0 +1,55 @@
+{
+  "case": "复测未发现但方式未知",
+  "input": "2 条记录：DEMO-F-0041 状态 fixed_pending_retest + retest_result not_found；DEMO-F-0042 台账 closed + retest_result not_found。demo-findings 不记录复测方式",
+  "expected_status": "运行成功；0041 闭环状态=已修复待复测（not_found 但复测方式未知 => 证据不足，标记 RETEST_EVIDENCE_INSUFFICIENT）；0042 闭环状态=需人工确认，标记 CLOSED_WITHOUT_TRUSTED_RETEST",
+  "expected_evidence": [
+    "两条 retest_verdict=证据不足",
+    "retest.proto_retest_result=not_found",
+    "rule_refs 含 R-04"
+  ],
+  "possible_misjudgment": [
+    "把未授权扫描“未发现”当作已修复 => 误关闭（可能是端口关闭、鉴权、WAF 拦截、服务临时下线）",
+    "把版本号变化当作修复 => 回移补丁时误判"
+  ],
+  "expected_output_files": [
+    "report.json",
+    "report.md",
+    "alerts.json",
+    "run_record.json",
+    "evidence.json"
+  ],
+  "expect": {
+    "run_status": "成功",
+    "exit_code": 0,
+    "summary": {
+      "tracked_items": 2,
+      "by_closure_status": {
+        "已修复待复测": 1,
+        "需人工确认": 1
+      }
+    },
+    "items": [
+      {
+        "finding_ids": [
+          "DEMO-F-0041"
+        ],
+        "closure_status": "已修复待复测",
+        "retest_verdict": "证据不足",
+        "overdue": false,
+        "flags": [
+          "RETEST_EVIDENCE_INSUFFICIENT"
+        ]
+      },
+      {
+        "finding_ids": [
+          "DEMO-F-0042"
+        ],
+        "closure_status": "需人工确认",
+        "retest_verdict": "证据不足",
+        "flags": [
+          "CLOSED_WITHOUT_TRUSTED_RETEST"
+        ]
+      }
+    ]
+  }
+}

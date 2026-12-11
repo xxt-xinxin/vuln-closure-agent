@@ -1,0 +1,21 @@
+[
+  {
+    "level": "L3",
+    "level_meaning": "升级至安全负责人",
+    "item_key": "demo-asset-gw-01 / DEMO-CVE-0003 / tcp/8443",
+    "finding_ids": [
+      "DEMO-F-0021"
+    ],
+    "closure_status": "跟踪中",
+    "reasons": [
+      "逾期 7 天",
+      "停滞"
+    ],
+    "escalation_rules": [
+      "E-L3-OVERDUE-AND-STALLED",
+      "E-L2-OVERDUE-ANY",
+      "E-L1-OVERDUE-ANY",
+      "E-L1-STALLED"
+    ]
+  }
+]

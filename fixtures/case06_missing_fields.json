@@ -1,0 +1,44 @@
+{
+  "case_id": "case06_missing_fields",
+  "description": "关键字段缺失：一条缺 vulnerability，一条缺 first_seen，一条状态值无法识别；另有一条完整记录用于对照",
+  "simulated_source_error": null,
+  "records": [
+    {
+      "finding_id": "DEMO-F-0051",
+      "location": "tcp/22",
+      "status": "open",
+      "first_seen": "2026-11-01T09:00:00+08:00",
+      "asset": "demo-asset-x-01",
+      "due_at": "2026-12-01T09:00:00+08:00"
+    },
+    {
+      "finding_id": "DEMO-F-0052",
+      "location": "tcp/22",
+      "status": "open",
+      "asset": "demo-asset-x-02",
+      "vulnerability": "DEMO-CVE-0008",
+      "due_at": "2026-12-20T09:00:00+08:00"
+    },
+    {
+      "finding_id": "DEMO-F-0053",
+      "location": "tcp/22",
+      "status": "已挂起-待定",
+      "first_seen": "2026-11-15T09:00:00+08:00",
+      "asset": "demo-asset-x-03",
+      "vulnerability": "DEMO-CVE-0009",
+      "due_at": "2027-03-01T09:00:00+08:00"
+    },
+    {
+      "finding_id": "DEMO-F-0054",
+      "location": "tcp/22",
+      "status": "open",
+      "first_seen": "2026-12-01T09:00:00+08:00",
+      "last_progress_at": "2026-12-06T09:00:00+08:00",
+      "updated_at": "2026-12-08T09:00:00+08:00",
+      "asset": "demo-asset-x-04",
+      "vulnerability": "DEMO-CVE-0010",
+      "due_at": "2027-03-01T09:00:00+08:00"
+    }
+  ],
+  "assumption": "虚构演示数据；字段名按 demo-findings proto（finding_id, asset, vulnerability, component, location, status, due_at, first_seen, last_seen, retest_result, retest_at, evidence_ref）"
+}

@@ -1,0 +1,49 @@
+# 漏洞闭环跟踪 Agent —— agent-compose.yml
+#
+# 格式依据：agent-compose 官方文档 docs/pages/agent-compose-yaml-manual.md 与
+# docs/pages/octobus-quickstart.md（2026-12-09 查阅 main 分支）。
+# 本文件只使用上述文档中出现过的字段。已在 ECS 上通过配置校验（退出码 0），项目 vuln-closure 已登记。
+#
+# 凭据：本文件不含任何密钥。OctoBus 连接（地址 + token）由 daemon 侧 Capability Gateway 配置，
+# 不写在项目文件中；如需项目级 OctoBus，可用顶层 octobus_servers 并以 ${ENV} 引用（见 README）。
+
+name: vuln-closure
+
+workspaces:
+  # 本仓库目录会作为 guest 的 /workspace。输出目录 /workspace/runs 由下面的 bind 提供，源目录 ./runs 需要事先存在。
+  source:
+    provider: local
+    path: .
+
+agents:
+  vuln-closure-tracker:
+    status: enabled
+    # provider 可选 codex / claude / opencode / pi / dsh；现场按已配置的上游模型选择
+    provider: codex            # 运行器。上游模型为 qwen3.7-plus，凭据由 daemon 配置，不写在本文件
+    image: ghcr.io/chaitin/agent-compose-guest:v2607.10.0
+    system_prompt: |
+      你负责执行“漏洞闭环跟踪”流程。确定性判定由仓库中的 Python 代码完成，
+      你只负责按下面的步骤运行脚本并汇报结果，不要自行修改判定结论或编造数据。
+    workspace:
+      name: source
+    capset_ids:
+      - demo-findings-agent    # 现场已核对：OctoBus 能力集名称
+    volumes:
+      - type: bind
+        source: ./runs
+        target: /workspace/runs
+        read_only: false
+    scheduler:
+      enabled: true
+      triggers:
+        - name: daily-vuln-closure
+          cron: "0 1 * * *"   # 声明式 cron 按 UTC；UTC 01:00 = 北京时间 09:00
+          prompt: |
+            在 /workspace 目录执行：
+            python3 -m vuln_closure run --source octobus --out /workspace/runs --trigger scheduler
+            该命令在 guest 内用 grpcurl 经 capproxy 调用 demo-findings 的 ListDemoFindings，
+            再由仓库代码完成去重、闭环、逾期、停滞和升级判定。
+            capset 与 instance 从 guest 内 /data/runtime/mpi/catalog.md 读取，
+            分别通过环境变量 VULN_OCTOBUS_CAPSET、VULN_OCTOBUS_INSTANCE 传入；不要输出任何凭据。
+            然后读取 /workspace/runs 下本次运行的 report.md，汇报运行状态与升级提醒。
+            如果运行状态是失败，如实汇报，不要说没有漏洞。

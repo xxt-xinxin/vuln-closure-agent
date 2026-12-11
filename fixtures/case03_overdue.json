@@ -1,0 +1,20 @@
+{
+  "case_id": "case03_overdue",
+  "description": "逾期未修：首次发现 2026-11-29，数据源 due_at 为 2026-12-02；last_seen 被每日重扫刷新到 12-09，不能因此认为是新漏洞",
+  "simulated_source_error": null,
+  "records": [
+    {
+      "finding_id": "DEMO-F-0021",
+      "location": "tcp/8443",
+      "status": "OPEN",
+      "first_seen": "2026-11-29T09:00:00+08:00",
+      "last_seen": "2026-12-09T02:00:00+08:00",
+      "updated_at": "2026-12-09T02:00:00+08:00",
+      "last_progress_at": "2026-11-30T09:00:00+08:00",
+      "asset": "demo-asset-gw-01",
+      "vulnerability": "DEMO-CVE-0003",
+      "due_at": "2026-12-02T09:00:00+08:00"
+    }
+  ],
+  "assumption": "虚构演示数据；字段名按 demo-findings proto（finding_id, asset, vulnerability, component, location, status, due_at, first_seen, last_seen, retest_result, retest_at, evidence_ref）"
+}

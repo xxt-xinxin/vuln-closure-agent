@@ -1,0 +1,51 @@
+{
+  "run_id": "case03_overdue-20261209T090000+0800",
+  "fetch_evidence": {
+    "source_kind": "local_fixture",
+    "fixture": "case03_overdue.json",
+    "record_count": 1,
+    "simulated": true
+  },
+  "input_sha256": "5e8d080ec17ee8d810ff5ee6c1a505f865e8e65522ea4a7dd332ddd45430e14b",
+  "rules_sha256": "0a3f4713994e1119f060ee1125bb1400eb9b7e39dfe18555aed903a5d1995542",
+  "item_evidence": [
+    {
+      "key": "demo-asset-gw-01 / DEMO-CVE-0003 / tcp/8443",
+      "closure_status": "跟踪中",
+      "rule_refs": [
+        "O-01",
+        "O-02",
+        "T-01",
+        "E-01"
+      ],
+      "evidence": {
+        "age_basis": {
+          "due_basis": "source_due_at",
+          "due_at": "2026-12-02T09:00:00+08:00",
+          "first_seen": "2026-11-29T09:00:00+08:00",
+          "ignored_fields": {
+            "last_seen": "2026-12-09T02:00:00+08:00",
+            "updated_at": "2026-12-09T02:00:00+08:00"
+          },
+          "now": "2026-12-09T09:00:00+08:00"
+        },
+        "stall": {
+          "last_progress_at": "2026-11-30T09:00:00+08:00",
+          "idle_days": 9,
+          "stall_days": 7
+        },
+        "escalation_context": {
+          "overdue_days": 7,
+          "stalled": true,
+          "retest_overdue": false,
+          "regression": false,
+          "reopen_count": 0
+        }
+      }
+    }
+  ],
+  "octobus_server_audit": {
+    "available": false,
+    "note": "OctoBus 服务端审计（数据目录下 access.log，NDJSON）只能由 OctoBus 服务端产生；本程序不生成、不模拟该审计记录。本地 fixture 运行不能证明 Agent 经 OctoBus 实际调用。"
+  }
+}

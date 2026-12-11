@@ -1,0 +1,104 @@
+{
+  "run_id": "case05_retest_passed-20261209T090000+0800",
+  "fetch_evidence": {
+    "source_kind": "local_fixture",
+    "fixture": "case05_retest_passed.json",
+    "record_count": 2,
+    "simulated": true
+  },
+  "input_sha256": "6bfc5cce8ca8e8a77984542afb934a8f6c31ad40a38406592450153b86538cb8",
+  "rules_sha256": "0a3f4713994e1119f060ee1125bb1400eb9b7e39dfe18555aed903a5d1995542",
+  "item_evidence": [
+    {
+      "key": "demo-asset-app-03 / DEMO-CVE-0005 / tcp/8080",
+      "closure_status": "已修复待复测",
+      "rule_refs": [
+        "R-01",
+        "R-02",
+        "R-04",
+        "O-01",
+        "O-02"
+      ],
+      "evidence": {
+        "missing_important": {
+          "DEMO-F-0041": [
+            "last_seen"
+          ]
+        },
+        "retest": {
+          "latest_retest_at": "2026-12-08T11:00:00+08:00",
+          "latest_retest_result": "not_found",
+          "latest_retest_method": null,
+          "evidence_ref": "demo-retest-report-0041",
+          "retest_count": 1,
+          "proto_retest_result": "not_found",
+          "why_insufficient": "复测结果为 inconclusive 或不在有效取值内"
+        },
+        "age_basis": {
+          "due_basis": "source_due_at",
+          "due_at": "2026-12-20T09:00:00+08:00",
+          "first_seen": "2026-11-20T09:00:00+08:00",
+          "ignored_fields": {
+            "last_seen": null,
+            "updated_at": "2026-12-08T11:00:00+08:00"
+          },
+          "now": "2026-12-09T09:00:00+08:00"
+        },
+        "escalation_context": {
+          "overdue_days": 0,
+          "stalled": false,
+          "retest_overdue": false,
+          "regression": false,
+          "reopen_count": 0
+        }
+      }
+    },
+    {
+      "key": "demo-asset-app-04 / DEMO-CVE-0006 / tcp/8081",
+      "closure_status": "需人工确认",
+      "rule_refs": [
+        "R-01",
+        "R-04",
+        "O-01",
+        "O-02"
+      ],
+      "evidence": {
+        "missing_important": {
+          "DEMO-F-0042": [
+            "last_seen"
+          ]
+        },
+        "retest": {
+          "latest_retest_at": "2026-12-08T11:00:00+08:00",
+          "latest_retest_result": "not_found",
+          "latest_retest_method": null,
+          "evidence_ref": "demo-retest-report-0042",
+          "retest_count": 1,
+          "proto_retest_result": "not_found",
+          "why_insufficient": "复测结果为 inconclusive 或不在有效取值内"
+        },
+        "age_basis": {
+          "due_basis": "source_due_at",
+          "due_at": "2026-12-25T09:00:00+08:00",
+          "first_seen": "2026-11-25T09:00:00+08:00",
+          "ignored_fields": {
+            "last_seen": null,
+            "updated_at": "2026-12-08T11:00:00+08:00"
+          },
+          "now": "2026-12-09T09:00:00+08:00"
+        },
+        "escalation_context": {
+          "overdue_days": 0,
+          "stalled": false,
+          "retest_overdue": false,
+          "regression": false,
+          "reopen_count": 0
+        }
+      }
+    }
+  ],
+  "octobus_server_audit": {
+    "available": false,
+    "note": "OctoBus 服务端审计（数据目录下 access.log，NDJSON）只能由 OctoBus 服务端产生；本程序不生成、不模拟该审计记录。本地 fixture 运行不能证明 Agent 经 OctoBus 实际调用。"
+  }
+}

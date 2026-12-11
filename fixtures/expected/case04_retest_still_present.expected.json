@@ -1,0 +1,52 @@
+{
+  "case": "复测仍存在",
+  "input": "1 条记录：台账状态 FIX_PENDING_RETEST（claimed_fixed_at 12-07），复测 retest_result=present（12-08），due_at 2026-12-08",
+  "expected_status": "运行成功；闭环状态=重新打开（项目约束：声称修复但复测仍发现 => 重开）；标记 REOPENED_AFTER_CLAIMED_FIX；逾期 1 天；停滞；升级 L1",
+  "expected_evidence": [
+    "retest.proto_retest_result=present => 复测仍存在",
+    "retest.evidence_ref=demo-retest-report-0031",
+    "rule_refs 含 R-01、S-02"
+  ],
+  "possible_misjudgment": [
+    "相信台账“已修复待复测”而不看复测 => 漏报",
+    "把重开后的时限重新起算 => 逾期被规避（O-03 演示假设：不重置）",
+    "数据源没有严重级别字段，不能再按“高危逾期”升到 L2；本例逾期 1 天，按逾期天数规则为 L1"
+  ],
+  "expected_output_files": [
+    "report.json",
+    "report.md",
+    "alerts.json",
+    "run_record.json",
+    "evidence.json"
+  ],
+  "expect": {
+    "run_status": "成功",
+    "exit_code": 0,
+    "summary": {
+      "tracked_items": 1,
+      "by_closure_status": {
+        "重新打开": 1
+      }
+    },
+    "items": [
+      {
+        "finding_ids": [
+          "DEMO-F-0031"
+        ],
+        "closure_status": "重新打开",
+        "retest_verdict": "复测仍存在",
+        "overdue": true,
+        "overdue_days": 1,
+        "escalation_level": "L1",
+        "flags": [
+          "REOPENED_AFTER_CLAIMED_FIX"
+        ]
+      }
+    ],
+    "alerts": [
+      {
+        "level": "L1"
+      }
+    ]
+  }
+}

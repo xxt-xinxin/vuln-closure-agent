@@ -1,0 +1,6 @@
+{
+  "case_id": "case07_octobus_unreachable",
+  "description": "OctoBus 不可达（本地模拟）：取数失败。注意 records 为空不代表没有漏洞",
+  "simulated_source_error": "unreachable",
+  "records": []
+}

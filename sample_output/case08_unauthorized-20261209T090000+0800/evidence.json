@@ -1,0 +1,21 @@
+{
+  "run_id": "case08_unauthorized-20261209T090000+0800",
+  "fetch_evidence": {
+    "error": {
+      "kind": "unauthorized",
+      "label": "无权限",
+      "message": "本地模拟：无权限访问数据源",
+      "detail": {
+        "simulated": true
+      },
+      "handling": "本次不产出闭环结论；没有可复用的上一次成功结论（规则 F-01：数据源失败不等于没有问题）"
+    }
+  },
+  "input_sha256": null,
+  "rules_sha256": "0a3f4713994e1119f060ee1125bb1400eb9b7e39dfe18555aed903a5d1995542",
+  "item_evidence": [],
+  "octobus_server_audit": {
+    "available": false,
+    "note": "OctoBus 服务端审计（数据目录下 access.log，NDJSON）只能由 OctoBus 服务端产生；本程序不生成、不模拟该审计记录。本地 fixture 运行不能证明 Agent 经 OctoBus 实际调用。"
+  }
+}

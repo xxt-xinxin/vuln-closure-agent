@@ -1,0 +1,191 @@
+# 漏洞闭环跟踪 · 知识与规则文件
+#
+# 来源类型（每条规则的 source 字段）：
+#   演示假设 —— 为本考核虚构场景自选的阈值/字段约定，没有真实工单或统计数据支撑，不是行业标准。
+#   通用经验 —— 安全运营中常见的工程经验（例如“数据源失败不等于没有问题”），同样不代表任何标准或统计结论。
+#
+# 本文件由 vuln_closure/rules.py 加载并校验，由 normalize / dedup / lifecycle 模块实际引用。
+# 规则 ID 与代码位置的对应关系见 README「知识判据说明」一节。
+# 不要在本文件或任何配置中写入密钥；凭据一律使用环境变量名占位。
+
+meta:
+  name: vuln-closure-rules
+  version: "0.1.0"
+  timezone: Asia/Shanghai
+  disclaimer: 全部阈值均为演示假设；本项目数据全部为虚构/脱敏数据。
+
+# ---------------------------------------------------------------------------
+# 1. 字段契约与缺失处理（K 系列）
+# ---------------------------------------------------------------------------
+fields:
+  # K-01 关键字段：缺失任一项 => 记录进入「数据待补」，不参与逾期/复测判定，转人工补录
+  critical: [finding_id, asset, vulnerability, status, first_seen]
+  # K-02 非关键字段：缺失只加标记，不阻断判定
+  important: [due_at, last_seen]
+
+missing_policy:
+  id: K-03
+  source: 通用经验
+  # 禁止用默认值填补关键字段。例如缺 first_seen 时用 updated_at 代替，会低估漏洞年龄。
+  # demo-findings proto 没有 severity 字段，因此 severity 不作为关键字段；修复期限以数据源自带的 due_at 为准。
+  forbid_default_fill: true
+  action: 数据待补
+
+# ---------------------------------------------------------------------------
+# 2. 状态词表与归一化（S 系列）
+# ---------------------------------------------------------------------------
+# S-01 归一化：去首尾空白、转小写、空格/连字符转下划线；无法识别的值 => 数据待补（不猜测）
+status_aliases:
+  open: [open, new, 待修复, 未修复]
+  fixing: [fixing, in_progress, 修复中, 处理中]
+  fixed_pending_retest: [fixed, resolved, fixed_pending_retest, fix_pending_retest, pending_retest, 已修复, 待复测, 已修复待复测]
+  closed: [closed, verified, 已关闭, 已闭环]
+  accepted_risk: [accepted_risk, risk_accepted, 风险接受]
+  false_positive: [false_positive, 误报]
+
+
+canonical_statuses: [open, fixing, fixed_pending_retest, closed, accepted_risk, false_positive]
+active_statuses: [open, fixing]
+# 终态：数据源台账上的结束状态；是否真的闭环仍需结合复测证据（R 系列）
+terminal_statuses: [closed, accepted_risk, false_positive]
+
+# S-02 允许的状态流转（演示假设）。代码据此标注允许的回退/重开（例如 fixed_pending_retest -> fixing）。
+#      TODO：基于状态历史检测“不允许的流转”尚未实现（当前输入为单次快照，没有状态历史）。
+transitions:
+  - {from: open, to: [fixing, fixed_pending_retest, accepted_risk, false_positive]}
+  - {from: fixing, to: [fixed_pending_retest, accepted_risk, false_positive]}
+  - {from: fixed_pending_retest, to: [closed, fixing]}
+  - {from: closed, to: [open]}            # 仅允许由“可信复测仍存在”触发（见 R-03）
+  - {from: accepted_risk, to: [open]}
+  - {from: false_positive, to: [open]}
+
+# ---------------------------------------------------------------------------
+# 3. 去重（D 系列）
+# ---------------------------------------------------------------------------
+dedup:
+  id: D-01
+  source: 通用经验
+  # 去重键 = 资产 + 漏洞标识 + 位置。只用 (asset_id, vuln_key) 会把同一主机不同端口/路径的同类漏洞合并 => 漏报。
+  key: [asset, vulnerability, component, location]
+  # component 缺失时按空串处理：demo-findings 的 component 可能为空，不应因此拆散同一实例。
+  location_missing_fallback: finding_id   # location 缺失时退回 finding_id，即不与其他记录合并，并加标记
+  # D-02 冲突消解：按 updated_at（缺失则用 observed_at）取最新；时间相同则按状态优先级取“更未闭环”的一方
+  conflict_order_by: [updated_at, observed_at]
+  status_priority_on_tie: [open, fixing, fixed_pending_retest, closed, accepted_risk, false_positive]
+  # D-03 重复记录内容完全一致 => 静默合并；内容冲突 => 合并并记录 conflict 证据
+
+# ---------------------------------------------------------------------------
+# 4. 修复时限与逾期（O 系列）
+# ---------------------------------------------------------------------------
+sla:
+  id: O-01
+  source: 演示假设
+  unit: days
+  # O-01 截止时间以数据源自带的 due_at 为准（demo-findings proto 有 due_at，没有 severity）。
+  # 逾期天数 = 当前时间 - due_at（按整天向下取整）。截止时刻当天不算逾期（now > due 才逾期）。
+  # due_at 缺失时不推算截止时间：逾期结论记为“无法判定”，加标记 DUE_AT_MISSING，不按“未逾期”处理。
+  basis: source_due_at
+  missing_due_at_action: 逾期无法判定
+
+# O-02 误判经验：扫描器重扫会刷新 last_seen/updated_at。若用它们计算漏洞年龄，老漏洞会被“洗新” => 逾期漏报。
+age_basis_rules:
+  id: O-02
+  source: 通用经验
+  use: first_seen
+  never_use: [last_seen, updated_at]
+  reason: last_seen/updated_at 会被重扫刷新，不能代表漏洞首次出现时间
+
+# O-03 重新打开不重置截止时间：本程序不因重新打开而改写数据源 due_at，避免反复重开规避逾期。
+#     局限：若数据源自身在重开时推后了 due_at，本程序无法识别，只能依赖数据源记录。
+reopen:
+  id: O-03
+  source: 演示假设
+  reopen_resets_clock: false
+
+pause:
+  id: O-04
+  source: 演示假设
+  # 已修复待复测期间是否暂停计时。演示取值 false：修复方不能通过“声称已修复”暂停逾期计时；
+  # 声称修复后超过 retest_sla_days 仍无复测 => 停滞（STALLED_RETEST）
+  pause_when_pending_retest: false
+  retest_sla_days: 3
+
+# ---------------------------------------------------------------------------
+# 5. 复测结果判定（R 系列）
+# ---------------------------------------------------------------------------
+retest:
+  id: R-01
+  source: 通用经验
+  valid_results: [fixed, still_present, inconclusive, present, not_found]
+  # demo-findings proto 的 retest_result 取值为 present / not_found，且没有复测方式字段。
+  #   present   => 复测仍存在（看到即存在）
+  #   not_found => 证据不足：数据源没有记录复测方式，无法区分授权扫描/人工验证与未授权扫描的“未发现”
+  proto_result_map: {present: still_present, not_found: inconclusive}
+  # 复测方式可信度分级：
+  #   manual_verify / authenticated_scan —— 可判定“已修复”
+  #   unauthenticated_scan —— 只能判定“仍存在”，其“未发现”不能证明已修复（可能端口关闭、鉴权、WAF 拦截、服务临时下线）
+  #   version_check —— 只能作为辅助证据，单独不能证明已修复（可能回移补丁/版本号被改）
+  methods_can_prove_fixed: [manual_verify, authenticated_scan]
+  methods_cannot_prove_fixed: [unauthenticated_scan, version_check]
+  # R-02 声称已修复 + 无可信复测 => 保持「已修复待复测」，不得关闭
+  claimed_fixed_requires_trusted_retest: true
+  # R-03 终态（closed）之后出现可信复测「仍存在」=> 重新打开，并至少 L2 升级（回归）
+  reopen_on_trusted_still_present: true
+  # R-04 证据不足（inconclusive / 不可信方式的 fixed）=> 既不关闭也不重开，标记需人工确认
+  insufficient_evidence_action: 需人工确认
+
+# ---------------------------------------------------------------------------
+# 6. 停滞与升级（E 系列）
+# ---------------------------------------------------------------------------
+stall:
+  id: T-01
+  source: 演示假设
+  # 活跃状态（open/fixing）下，距最近一次进展超过 stall_days => 停滞
+  stall_days: 7
+  # 进展的定义：状态变化、新增复测、新增 owner 更新。单纯 updated_at 被重扫刷新不算进展
+  progress_fields: [status_changed_at, last_progress_at]
+
+escalation:
+  id: E-01
+  source: 演示假设
+  levels:
+    L0: 无需升级
+    L1: 提醒责任人
+    L2: 升级至团队负责人
+    L3: 升级至安全负责人
+  rules:
+    # 顺序即优先级，取命中的最高级别
+    - {id: E-L3-OVERDUE-LONG, when: {overdue_days_gte: 14}, level: L3}
+    - {id: E-L3-REOPEN-REPEAT, when: {reopen_count_gte: 2}, level: L3}
+    # 演示假设：已逾期满 7 天且同时停滞（长时间无进展）=> L3。没有严重级别字段时，用“逾期 + 无人推进”作为最高级别信号。
+    - {id: E-L3-OVERDUE-AND-STALLED, when: {overdue_days_gte: 7, stalled: true}, level: L3}
+    - {id: E-L2-REGRESSION, when: {regression: true}, level: L2}
+    - {id: E-L2-OVERDUE-ANY, when: {overdue_days_gte: 7}, level: L2}
+    - {id: E-L1-OVERDUE-ANY, when: {overdue_days_gt: 0}, level: L1}
+    - {id: E-L1-STALLED, when: {stalled: true}, level: L1}
+    - {id: E-L1-RETEST-OVERDUE, when: {retest_overdue: true}, level: L1}
+  # E-02（已停用）：原规则“无责任人至少提升到 L2”。demo-findings proto 没有责任人字段，
+  # 无法区分“没有责任人”和“数据源不提供责任人”，继续使用会把所有逾期项抬到 L2。
+
+# ---------------------------------------------------------------------------
+# 7. 数据源故障处理（F 系列）
+# ---------------------------------------------------------------------------
+source_failure:
+  id: F-01
+  source: 通用经验
+  # 数据源不可达 / 无权限 时：不得输出“无漏洞/全部闭环”。运行状态标记为失败，并复用上一次成功运行的结论，标注为“陈旧”
+  never_report_clean_on_failure: true
+  reuse_last_success_as_stale: true
+  kinds:
+    unreachable: 数据源不可达
+    unauthorized: 无权限
+
+# ---------------------------------------------------------------------------
+# 8. 模型解释接口（M 系列）
+# ---------------------------------------------------------------------------
+llm:
+  id: M-01
+  source: 通用经验
+  enabled: false
+  # 模型只允许对代码已得出的结论做文字解释/摘要，不得修改状态、逾期天数、升级级别或证据
+  role: explanation_only

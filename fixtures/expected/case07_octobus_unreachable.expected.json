@@ -1,0 +1,16 @@
+{
+  "case": "OctoBus 不可达（本地模拟）",
+  "input": "fixture 设置 simulated_source_error=unreachable，records 为空",
+  "expected_status": "运行状态=失败-数据源不可达；退出码 3；跟踪项=未知；不产出任何闭环结论；无升级提醒",
+  "expected_evidence": ["run.source_error.kind=unreachable", "evidence.json 中 octobus_server_audit.available=false（不伪造审计）", "run_record.json 记录 fetch 步骤 error"],
+  "possible_misjudgment": ["把取数失败的空结果当成“没有漏洞/全部闭环” => 严重漏报", "把不可达当成无权限去排查凭据 => 定位方向错误"],
+  "expected_output_files": ["report.json", "report.md", "alerts.json", "run_record.json", "evidence.json"],
+  "expect": {
+    "run_status": "失败-数据源不可达",
+    "exit_code": 3,
+    "summary": {"tracked_items": null},
+    "items": [],
+    "alerts": [],
+    "source_error": {"kind": "unreachable"}
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "run": {
+    "run_id": "case04_retest_still_present-20261209T090000+0800",
+    "case_id": "case04_retest_still_present",
+    "trigger": "fixture-batch",
+    "now": "2026-12-09T09:00:00+08:00",
+    "source_kind": "local_fixture",
+    "rules_file": "rules.yaml",
+    "rules_version": "0.1.0",
+    "rules_sha256": "0a3f4713994e1119f060ee1125bb1400eb9b7e39dfe18555aed903a5d1995542",
+    "agent_version": "0.1.0",
+    "python": "3.13.5",
+    "run_status": "成功"
+  },
+  "steps": [
+    {
+      "step": "trigger",
+      "trigger": "fixture-batch",
+      "at_now": "2026-12-09T09:00:00+08:00"
+    },
+    {
+      "step": "fetch",
+      "result": "ok",
+      "record_count": 1,
+      "source_kind": "local_fixture",
+      "fixture": "case04_retest_still_present.json",
+      "simulated": true
+    },
+    {
+      "step": "validate",
+      "input_records": 1,
+      "incomplete_records": 0
+    },
+    {
+      "step": "dedup",
+      "input_records": 1,
+      "dedup_groups": 1,
+      "merged_duplicates": 0,
+      "dedup_key": [
+        "asset",
+        "vulnerability",
+        "component",
+        "location"
+      ]
+    },
+    {
+      "step": "judge",
+      "items": 1
+    },
+    {
+      "step": "explain",
+      "explainer": "disabled",
+      "produced": false
+    },
+    {
+      "step": "output",
+      "files": [
+        "report.json",
+        "report.md",
+        "alerts.json"
+      ]
+    },
+    {
+      "step": "evidence",
+      "files": [
+        "run_record.json",
+        "evidence.json"
+      ]
+    }
+  ],
+  "exit_code": 0
+}

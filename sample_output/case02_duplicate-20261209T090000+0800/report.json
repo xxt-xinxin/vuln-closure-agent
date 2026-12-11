@@ -1,0 +1,141 @@
+{
+  "run": {
+    "run_id": "case02_duplicate-20261209T090000+0800",
+    "case_id": "case02_duplicate",
+    "trigger": "fixture-batch",
+    "now": "2026-12-09T09:00:00+08:00",
+    "source_kind": "local_fixture",
+    "rules_file": "rules.yaml",
+    "rules_version": "0.1.0",
+    "rules_sha256": "0a3f4713994e1119f060ee1125bb1400eb9b7e39dfe18555aed903a5d1995542",
+    "agent_version": "0.1.0",
+    "python": "3.13.5",
+    "run_status": "成功"
+  },
+  "summary": {
+    "tracked_items": 2,
+    "by_closure_status": {
+      "跟踪中": 2
+    },
+    "overdue_items": 0,
+    "stalled_items": 0,
+    "by_escalation_level": {
+      "L0": 2
+    }
+  },
+  "items": [
+    {
+      "key": "demo-asset-db-01 / DEMO-CVE-0002 / tcp/3306",
+      "finding_ids": [
+        "DEMO-F-0012",
+        "DEMO-F-0011"
+      ],
+      "asset": "demo-asset-db-01",
+      "vulnerability": "DEMO-CVE-0002",
+      "component": null,
+      "location": "tcp/3306",
+      "source_status": "fixing",
+      "closure_status": "跟踪中",
+      "assumption": null,
+      "overdue": false,
+      "overdue_days": 0,
+      "due_at": "2026-12-31T09:00:00+08:00",
+      "stalled": false,
+      "retest_verdict": "无复测",
+      "escalation_level": "L0",
+      "escalation_rules": [],
+      "flags": [
+        "DUPLICATE_CONFLICT"
+      ],
+      "rule_refs": [
+        "D-01",
+        "O-01",
+        "O-02"
+      ],
+      "evidence": {
+        "dedup": {
+          "merged_count": 1,
+          "primary": "DEMO-F-0012",
+          "conflicts": [
+            {
+              "primary": "DEMO-F-0012",
+              "duplicate": "DEMO-F-0011",
+              "fields": [
+                "status"
+              ],
+              "primary_time": "2026-12-08T09:00:00+08:00",
+              "duplicate_time": "2026-12-06T02:00:00+08:00"
+            }
+          ]
+        },
+        "age_basis": {
+          "due_basis": "source_due_at",
+          "due_at": "2026-12-31T09:00:00+08:00",
+          "first_seen": "2026-12-01T09:00:00+08:00",
+          "ignored_fields": {
+            "last_seen": "2026-12-08T02:00:00+08:00",
+            "updated_at": "2026-12-08T09:00:00+08:00"
+          },
+          "now": "2026-12-09T09:00:00+08:00"
+        },
+        "escalation_context": {
+          "overdue_days": 0,
+          "stalled": false,
+          "retest_overdue": false,
+          "regression": false,
+          "reopen_count": 0
+        }
+      },
+      "merged_from": [
+        "DEMO-F-0011"
+      ]
+    },
+    {
+      "key": "demo-asset-db-01 / DEMO-CVE-0002 / tcp/3307",
+      "finding_ids": [
+        "DEMO-F-0013"
+      ],
+      "asset": "demo-asset-db-01",
+      "vulnerability": "DEMO-CVE-0002",
+      "component": null,
+      "location": "tcp/3307",
+      "source_status": "open",
+      "closure_status": "跟踪中",
+      "assumption": null,
+      "overdue": false,
+      "overdue_days": 0,
+      "due_at": "2027-01-02T09:00:00+08:00",
+      "stalled": false,
+      "retest_verdict": "无复测",
+      "escalation_level": "L0",
+      "escalation_rules": [],
+      "flags": [],
+      "rule_refs": [
+        "O-01",
+        "O-02"
+      ],
+      "evidence": {
+        "age_basis": {
+          "due_basis": "source_due_at",
+          "due_at": "2027-01-02T09:00:00+08:00",
+          "first_seen": "2026-12-03T09:00:00+08:00",
+          "ignored_fields": {
+            "last_seen": "2026-12-08T02:00:00+08:00",
+            "updated_at": "2026-12-08T02:00:00+08:00"
+          },
+          "now": "2026-12-09T09:00:00+08:00"
+        },
+        "escalation_context": {
+          "overdue_days": 0,
+          "stalled": false,
+          "retest_overdue": false,
+          "regression": false,
+          "reopen_count": 0
+        }
+      },
+      "merged_from": []
+    }
+  ],
+  "alerts": [],
+  "explanation": null
+}

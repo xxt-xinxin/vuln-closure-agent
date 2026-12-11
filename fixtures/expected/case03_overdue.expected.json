@@ -1,0 +1,60 @@
+{
+  "case": "逾期未修",
+  "input": "1 条记录：状态 OPEN，first_seen 2026-11-29，due_at 2026-12-02，last_seen/updated_at 被重扫刷新到 2026-12-09",
+  "expected_status": "运行成功；闭环状态=跟踪中；逾期 7 天（due_at 2026-12-02）；停滞（最近进展 11-30）；升级 L3（逾期满 7 天且停滞）",
+  "expected_evidence": [
+    "age_basis.due_basis=source_due_at，ignored_fields 列出 last_seen/updated_at（它们不参与截止时间判定）",
+    "escalation_rules 含 E-L3-OVERDUE-AND-STALLED",
+    "rule_refs 含 O-01、O-02、T-01、E-01"
+  ],
+  "possible_misjudgment": [
+    "用 last_seen/updated_at 代替 due_at => 认为刚发现 => 逾期漏报",
+    "缺 due_at 时按“未逾期”处理 => 漏报（本项目记为“逾期无法判定”）",
+    "按自然日而非整天计算，临界日可能提前/推迟一天"
+  ],
+  "expected_output_files": [
+    "report.json",
+    "report.md",
+    "alerts.json",
+    "run_record.json",
+    "evidence.json"
+  ],
+  "expect": {
+    "run_status": "成功",
+    "exit_code": 0,
+    "summary": {
+      "tracked_items": 1,
+      "overdue_items": 1,
+      "stalled_items": 1
+    },
+    "items": [
+      {
+        "finding_ids": [
+          "DEMO-F-0021"
+        ],
+        "closure_status": "跟踪中",
+        "overdue": true,
+        "overdue_days": 7,
+        "stalled": true,
+        "escalation_level": "L3",
+        "evidence": {
+          "age_basis": {
+            "due_at": "2026-12-02T09:00:00+08:00",
+            "ignored_fields": {
+              "last_seen": "2026-12-09T02:00:00+08:00"
+            },
+            "due_basis": "source_due_at"
+          }
+        }
+      }
+    ],
+    "alerts": [
+      {
+        "level": "L3",
+        "finding_ids": [
+          "DEMO-F-0021"
+        ]
+      }
+    ]
+  }
+}

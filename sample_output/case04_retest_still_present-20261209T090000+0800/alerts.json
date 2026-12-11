@@ -1,0 +1,20 @@
+[
+  {
+    "level": "L1",
+    "level_meaning": "提醒责任人",
+    "item_key": "demo-asset-app-02 / DEMO-CVE-0004 / /api/v1/demo",
+    "finding_ids": [
+      "DEMO-F-0031"
+    ],
+    "closure_status": "重新打开",
+    "reasons": [
+      "逾期 1 天",
+      "停滞",
+      "声称修复但复测仍发现（重新打开）"
+    ],
+    "escalation_rules": [
+      "E-L1-OVERDUE-ANY",
+      "E-L1-STALLED"
+    ]
+  }
+]
