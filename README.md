@@ -190,13 +190,34 @@ ECS 上的项目目录：`/root/agent-engineer-assessment-mvp`。
 
 ## 8. 问题复盘
 
-> 面试可讲的 3 个实际问题。
+> 实施过程中的 4 个实际问题。每条按现象、定位、解决、结果和改进方向记录。改进方向是后续可采取的做法，不表示这些改进都已经另行实施。
 
-1. **检查脚本没有发出请求。** 现象：CapabilityStatus 检查脚本报 Python 语法错误。定位：脚本里的 token 变量被替换成了未加引号的星号占位符，请求没有发出。处理：改为用文件交付脚本，运行前做静态检查。改进：不要把脚本贴进聊天框再复制，避免占位符替换把代码改坏。
+1. **OctoBus 与 agent-compose 镜像在 ECS 上拉取失败。**
+   - 现象：部署所需的 OctoBus 镜像和 agent-compose 镜像，未能通过 ECS 直接拉取的方式取得。
+   - 定位：ECS 直接从官方镜像仓库拉取镜像的通道不可用。官方镜像位于 `ghcr.io`，包括 `ghcr.io/chaitin/agent-compose`、`ghcr.io/chaitin/agent-compose-guest` 和 `ghcr.io/chaitin/octobus`。
+   - 解决：绕开 ECS 直接拉取，改为先在本地拉取镜像，再上传到 ECS 并导入。已有记录写明：agent-compose 的 daemon 与 guest 镜像（linux/amd64）经 Mac 导出，通过 SCP 传到 ECS，两端 SHA-256 一致，随后执行 `docker load` 并检查。OctoBus 镜像同样采用本地拉取再上传到 ECS 的方式。
+   - 结果：所需镜像进入 ECS，后续启动使用已经导入的镜像，不再依赖 ECS 当场从外网拉取。
+   - 改进方向：部署前先确认 ECS 能否直接拉取官方镜像。不能直接拉取时，在可以访问镜像仓库的本地环境拉取并导出，上传后核对校验和再导入；启动时使用已导入镜像，避免再次向外拉取。
 
-2. **模型调用一直超时。** 现象：调度运行大约 20 分钟后超时，上游返回空的 404。只改 `LLM_API_PROTOCOL` 没有修好。定位：数据库 `llm_provider` 中 `id=default` 的 `scope` 是 `env_default`。这个范围下，转发层不会给以 `/compatible-mode/v1` 结尾的地址补上 `/responses` 或 `/chat/completions`。处理：只把这一行的 `scope` 改成 `system`，不改密钥、地址和协议。结果：随后一轮调度运行 `d9bda2266188f84f6569d79c39fb6913a1a0375aa8d6fa23d3a1f28f0c800189` 在约 33 秒内 `succeeded`，`exitCode` 为 0。
+2. **检查脚本没有发出请求。**
+   - 现象：CapabilityStatus 检查脚本报 Python 语法错误。
+   - 定位：脚本里的 token 变量被替换成了未加引号的星号占位符，请求没有发出。
+   - 解决：改为用文件交付脚本，运行前做静态检查。
+   - 改进方向：不要把脚本贴进聊天框再复制，避免占位符替换把代码改坏。
 
-3. **项目第一次没有登记进去。** 现象：执行登记后，项目列表是空的。定位：项目配置没有指定运行环境镜像，agent-compose 使用了自带默认镜像 `debian:bookworm-slim`，并尝试从外网拉取，随后超时。处理：在 `agent-compose.yml` 里写明使用服务器上已有的 `ghcr.io/chaitin/agent-compose-guest:v2607.10.0`，再登记。结果：项目 `vuln-closure` 和定时触发器 `daily-vuln-closure` 登记成功。
+3. **模型调用一直超时。**
+   - 现象：调度运行大约 20 分钟后超时，上游返回空的 404。只改 `LLM_API_PROTOCOL` 没有修好。
+   - 定位：数据库 `llm_provider` 中 `id=default` 的 `scope` 是 `env_default`。这个范围下，转发层不会给以 `/compatible-mode/v1` 结尾的地址补上 `/responses` 或 `/chat/completions`。
+   - 解决：只把这一行的 `scope` 改成 `system`，不改密钥、地址和协议。
+   - 结果：随后一轮调度运行 `d9bda2266188f84f6569d79c39fb6913a1a0375aa8d6fa23d3a1f28f0c800189` 在约 33 秒内 `succeeded`，`exitCode` 为 0。这一轮是修正后由调度器手动触发的，不是 12 月 10 日 09:00 的自动运行。
+   - 改进方向：模型调用失败时，核对供应商的 `scope` 和实际请求路径，不只看协议配置项。
+
+4. **项目第一次没有登记进去。**
+   - 现象：执行登记后，项目列表是空的。
+   - 定位：项目配置没有指定运行环境镜像，agent-compose 使用了自带默认镜像 `debian:bookworm-slim`，并尝试从外网拉取，随后超时。这和前面“部署镜像改由本地导入”不是同一件事：这里失败的是登记时误用了默认镜像。
+   - 解决：在 `agent-compose.yml` 里写明使用服务器上已有的 `ghcr.io/chaitin/agent-compose-guest:v2607.10.0`，再登记。
+   - 结果：项目 `vuln-closure` 和定时触发器 `daily-vuln-closure` 登记成功。
+   - 改进方向：登记前在项目配置中固定运行环境镜像，不依赖默认镜像的外网拉取。
 
 端到端佐证：成功的调度运行从 01:03:55 到 01:04:28（北京时间）。OctoBus `access.log` 在 01:04:07 记录了 `demo.v1.FindingService/ListDemoFindings`，结果 `OK`。两边时间对得上，所以这一轮 Agent 经 OctoBus 的调用有服务端审计。
 
@@ -223,9 +244,3 @@ ECS 上的项目目录：`/root/agent-engineer-assessment-mvp`。
 | retest_result | present => 复测仍存在；not_found => 证据不足（没有复测方式） |
 | retest_at / evidence_ref | 作为复测证据 |
 | assumption | 原样写入证据 |
-
-取舍（面试可讲）：
-- 原来按严重级别给 SLA（critical 3 天等）。proto 没有 severity，改为以数据源 due_at 为准；due_at 缺失时不推算，不报“未逾期”。
-- 原来“高危逾期升 L2、严重逾期升 L3”。改为按逾期天数，并新增“逾期满 7 天且停滞 => L3”（演示假设）。
-- 原来“无责任人至少 L2”。proto 没有责任人字段，停用该规则，避免把所有逾期项都抬高。
-- proto 的 not_found 不记录复测方式，因此不能当作可信已修复；这会让“声称修复 + not_found”停在“已修复待复测”，需要人工补充复测方式。
